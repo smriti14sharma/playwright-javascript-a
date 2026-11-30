@@ -8,6 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 dotenv.config({ path: path.resolve(__dirname, '.env') });
+const authFile = path.join(__dirname, 'playwright/.auth/toolshop-user.json');
 
 export default defineConfig({
   testDir: './tests',
@@ -35,11 +36,14 @@ export default defineConfig({
       testMatch: /auth\.setup\.js$/,
     },
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-      dependencies: ['setup'],
-      testIgnore: /auth\.setup\.js$/,
-    },
+  name: 'chromium',
+  use: {
+    ...devices['Desktop Chrome'],
+    storageState: authFile,
+  },
+  dependencies: ['setup'],
+  testIgnore: /auth\.setup\.js$/,
+},
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
