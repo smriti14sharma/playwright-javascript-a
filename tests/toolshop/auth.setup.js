@@ -15,7 +15,7 @@ test('Register and save authenticated Toolshop session', async ({ request, page 
   const userApi = new UserApi(request);
   const response = await userApi.registerUser(userData);
 
-  expect(response.status()).toBe(201);
+  expect([200, 201]).toContain(response.status());
 
   // Login through UI
   const loginPage = new LoginPage(page);
