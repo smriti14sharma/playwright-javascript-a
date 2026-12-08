@@ -131,3 +131,25 @@ test('A10-03 - Verify frontend behavior when Products API returns HTTP 500', asy
   await expect(page.locator('.card')).toHaveCount(0);
 
 });
+
+
+
+test('A10-04 - Verify products load after delayed API response', async ({ page }) => {
+
+  await page.route('**/products', async (route) => {
+
+    // Fetch the actual API response
+    const response = await route.fetch();
+
+    // Simulate 3 seconds of network delay
+    await new Promise(resolve => setTimeout(resolve, 3000));
+
+    // Return the response after the delay
+    await route.fulfill({ response });
+  });
+
+  await page.goto('/');
+
+  // Verify products eventually appear
+  await expect(page.locator('.card')).toHaveCount(9);
+});
