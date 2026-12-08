@@ -153,3 +153,19 @@ test('A10-04 - Verify products load after delayed API response', async ({ page }
   // Verify products eventually appear
   await expect(page.locator('.card')).toHaveCount(9);
 });
+
+
+
+test('A10-05 - Verify frontend behavior when Products API request fails', async ({ page }) => {
+
+  await page.route('**/products', async (route) => {
+    // Simulate a network failure
+    await route.abort('failed');
+  });
+
+  await page.goto('/');
+
+  // Verify no products are displayed
+  await expect(page.locator('.card')).toHaveCount(0);
+
+});
