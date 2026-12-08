@@ -111,3 +111,23 @@ test('A10-02 - Verify frontend displays mocked products', async ({ page }) => {
   await expect(page.locator('[data-test="product-name"]'))
     .toContainText(['Mock Hammer', 'Mock Screwdriver']);
 });
+
+
+test('A10-03 - Verify frontend behavior when Products API returns HTTP 500', async ({ page }) => {
+
+  await page.route('**/products', async (route) => {
+    await route.fulfill({
+      status: 500,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        message: 'Internal Server Error'
+      })
+    });
+  });
+
+  await page.goto('/');
+
+  // Inspect the frontend after the API error
+  await expect(page.locator('.card')).toHaveCount(0);
+
+});
