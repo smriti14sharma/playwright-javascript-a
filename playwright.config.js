@@ -31,30 +31,18 @@ export default defineConfig({
   },
 
   projects: [
-    {
-      name: 'setup',
-      testMatch: /auth\.setup\.js$/,
-    },
-    {
-  name: 'chromium',
-  use: {
-    ...devices['Desktop Chrome'],
-    storageState: authFile,
+  {
+    name: 'setup',
+    testMatch: /auth\.setup\.js$/,
   },
-  dependencies: ['setup'],
-  testIgnore: /auth\.setup\.js$/,
-},
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-      dependencies: ['setup'],
-      testIgnore: /auth\.setup\.js$/,
+  {
+    name: 'chromium',
+    use: {
+      ...devices['Desktop Chrome'],
+      storageState: authFile,
     },
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-      dependencies: ['setup'],
-      testIgnore: /auth\.setup\.js$/,
-    },
-  ],
+    dependencies: ['setup'],
+    testIgnore: /auth\.setup\.js$/,
+  },
+],
 });

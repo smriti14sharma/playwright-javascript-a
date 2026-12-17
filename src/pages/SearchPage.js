@@ -13,5 +13,6 @@ export class SearchPage {
   async searchProduct(productName) {
     await this.searchInput.fill(productName);
     await this.searchButton.click();
+    await this.searchInput.press('Enter');
   }
 }
