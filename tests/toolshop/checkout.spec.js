@@ -8,11 +8,12 @@ test('Complete checkout using Cash on Delivery', async ({ page }) => {
   const billingPage = new BillingAddressPage(page);
 
   // Step 1: Add Combination Pliers
-  await page.goto('/');
+  // Step 1: Add Hammer
+await page.goto('/');
 
-  const productCards = page.locator('a.card[data-test^="product-"]');
+const productCards = page.locator('a.card[data-test^="product-"]');
 
-  await productCards.filter({ hasText: 'Combination Pliers' }).click();
+await page.getByTestId('product-01MAH8Y9Q66ZMGWSDXJW13BXXS').click();
   await page.getByTestId('add-to-cart').click();
 
   await expect(page.getByTestId('cart-quantity')).toHaveText('1');
